@@ -17,19 +17,19 @@ class LlmEdit < Formula
   version "0.1.0"
   license "MIT"
 
+  # No x86_64-apple-darwin bottle yet — Intel Mac runners are starved on
+  # CI. Intel users can `brew install --build-from-source` against the
+  # source tarball, or build from `git clone` directly.
+  depends_on arch: :arm64 if OS.mac?
+
   on_macos do
-    if Hardware::CPU.arm?
-      url "https://github.com/dwms/llm-edit/releases/download/v#{version}/llm-edit-#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "REPLACE_WITH_AARCH64_DARWIN_SHA256"
-    else
-      url "https://github.com/dwms/llm-edit/releases/download/v#{version}/llm-edit-#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "REPLACE_WITH_X86_64_DARWIN_SHA256"
-    end
+    url "https://github.com/dwms/llm-edit/releases/download/v#{version}/llm-edit-#{version}-aarch64-apple-darwin.tar.gz"
+    sha256 "648780f3e6e171d813faddfd2b80b5ee1af13aa553c278e7c829feba40ccb19b"
   end
 
   on_linux do
     url "https://github.com/dwms/llm-edit/releases/download/v#{version}/llm-edit-#{version}-x86_64-unknown-linux-gnu.tar.gz"
-    sha256 "REPLACE_WITH_X86_64_LINUX_SHA256"
+    sha256 "be852e687f4fb167bed605e94ede84ea1019161c19fe237c6107a8bd03edad5d"
   end
 
   def install
